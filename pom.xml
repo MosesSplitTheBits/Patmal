@@ -22,6 +22,8 @@
         <commons-validator.version>1.10.0</commons-validator.version>
         <log4j.version>2.25.2</log4j.version>
         <jackson.version>2.20.0</jackson.version>
+        <spring.version>6.2.19</spring.version>
+        <jakarta.annotation.version>2.1.1</jakarta.annotation.version>
         <maven-assembly-plugin.version>3.7.1</maven-assembly-plugin.version>
         <java.version>25</java.version>
         <maven.compiler.release>${java.version}</maven.compiler.release>
@@ -72,6 +74,21 @@
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
+            <!-- Spring BOM: pins every spring-* artifact to one version -->
+            <dependency>
+                <groupId>org.springframework</groupId>
+                <artifactId>spring-framework-bom</artifactId>
+                <version>${spring.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <!-- for @PostConstruct / @PreDestroy -->
+            <dependency>
+                <groupId>jakarta.annotation</groupId>
+                <artifactId>jakarta.annotation-api</artifactId>
+                <version>${jakarta.annotation.version}</version>
+            </dependency>
+
 
         </dependencies>
     </dependencyManagement>
