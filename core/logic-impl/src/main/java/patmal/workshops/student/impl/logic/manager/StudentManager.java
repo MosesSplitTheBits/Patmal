@@ -52,6 +52,14 @@ public class StudentManager {
         return student;
     }
 
+    public List<Student> getInterestedStudents(Integer workshopId) {
+        List<Student> result = new ArrayList<>();
+        for (Student s : repo.findAllStudents()) {
+            if (s.getPreferredWorkshopIds().contains(workshopId)) result.add(s);
+        }
+        return result;
+    }
+
     public Student getStudent(String id) { return repo.findStudent(id); }
     public List<Student> getStudents() { return repo.findAllStudents(); }
 

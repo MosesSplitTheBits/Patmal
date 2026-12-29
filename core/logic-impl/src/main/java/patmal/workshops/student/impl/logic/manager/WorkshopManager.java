@@ -5,6 +5,7 @@ import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import patmal.workshops.api.model.*;
+import patmal.workshops.student.impl.logic.exceptions.*;
 import patmal.workshops.student.impl.logic.repository.WorkshopRepository;
 import patmal.workshops.student.impl.model.WorkshopImpl;
 import java.util.*;
