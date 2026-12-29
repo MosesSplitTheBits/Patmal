@@ -49,12 +49,12 @@ public class TeamManager {
         // NEW: team size
         if (ids.size() < minTeamSize || ids.size() > maxTeamSize) {
             log.warn("Rejected team '{}': {} students (allowed {}-{})", name, ids.size(), minTeamSize, maxTeamSize);
-            throw new IllegalArgumentException("Team must have " + minTeamSize + "-" + maxTeamSize + " students");
+            throw new RuleViolationException("Team must have " + minTeamSize + "-" + maxTeamSize + " students");
         }
         // NEW: workshop needs an instructor
         if (workshop == null || workshop.getInstructor() == null) {
             log.warn("Rejected team '{}': workshop has no instructor", name);
-            throw new IllegalArgumentException("Workshop has no instructor");
+            throw new RuleViolationException("Workshop has no instructor");
         }
         // existing rules (moved from WorkshopSystemImpl)
         Set<String> seen = new HashSet<>();
@@ -62,7 +62,7 @@ public class TeamManager {
             Student s = repo.findStudent(id);
             if (s == null) {
                 log.warn("Rejected team '{}': student {} does not exist", name, id);
-                throw new IllegalArgumentException("Student does not exist!");
+                throw new NotFoundException("Student not found: " + id);
             }
             if (!seen.add(id)) {
                 log.warn("Rejected team '{}': student {} listed twice", name, id);
@@ -70,7 +70,7 @@ public class TeamManager {
             }
             if (s.getTeamName() != null) {
                 log.warn("Rejected team '{}': student {} is already in a team", name, id);
-                throw new IllegalArgumentException("Student is already in a team!");
+                throw new ConflictException("Student is already in a team: " + id);
             }
         }
         // NEW: students per instructor, counted over all of the instructor's workshops
@@ -79,7 +79,7 @@ public class TeamManager {
         if (current + ids.size() > maxStudentsPerInstructor) {
             log.warn("Rejected team '{}': instructor {} has {} students, limit {}",
                     name, instructor.getId(), current, maxStudentsPerInstructor);
-            throw new IllegalArgumentException("Instructor student limit reached");
+            throw new RuleViolationException("Instructor student limit reached");
         }
 
         // all checks passed: only now take an id and change state
@@ -94,13 +94,19 @@ public class TeamManager {
         return team;
     }
 
+    public void deleteTeam(Integer id) {
+        Team team = repo.findTeam(id);
+        if (team == null) throw new NotFoundException("Team not found: " + id);
+        for (Student s : team.getStudents()) ((StudentImpl) s).setTeam(null);
+        repo.deleteTeam(id);
+        log.info("Deleted team {}", id);
+    }
+
     private int countStudentsOf(Instructor instructor) {
-        int count = 0;
-        for (Student s : repo.findAllStudents()) {
-            Instructor i = s.getInstructor();
-            if (i != null && i.getId().equals(instructor.getId())) count++;
-        }
-        return count;
+        return repo.findAllTeams().stream()
+                .filter(team -> team.getWorkshop().getInstructor().getId().equals(instructor.getId()))
+                .mapToInt(team -> team.getStudents().size())
+                .sum();
     }
 
     public Team getTeam(Integer id) { return repo.findTeam(id); }
