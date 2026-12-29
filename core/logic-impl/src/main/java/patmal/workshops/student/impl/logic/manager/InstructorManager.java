@@ -29,7 +29,7 @@ public class InstructorManager {
         }
         if (repo.findInstructor(id) != null) {
             log.warn("Rejected instructor {}: id already exists", id);
-            throw new IllegalArgumentException("Instructor ID already exists");
+            throw new ConflictException("Instructor ID already exists: " + id);
         }
         Instructor instructor = new InstructorImpl(id, name, email);
         repo.saveInstructor(instructor);
@@ -38,6 +38,9 @@ public class InstructorManager {
     }
 
     public void associateWorkshop(Instructor instructor, Workshop workshop) {
+        if (workshop.getInstructor() != null) {
+            throw new ConflictException("Workshop " + workshop.getId() + " already has an instructor");
+        }
         instructor.getWorkshops().add(workshop);
         ((WorkshopImpl) workshop).setInstructor(instructor);
         log.info("Assigned workshop {} to instructor {}", workshop.getId(), instructor.getId());
