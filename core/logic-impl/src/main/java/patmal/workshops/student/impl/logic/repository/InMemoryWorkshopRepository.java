@@ -32,4 +32,6 @@ public class InMemoryWorkshopRepository implements WorkshopRepository {
     @Override public void saveTeam(Team t) { teams.put(t.getId(), t); }
     @Override public Team findTeam(Integer id) { return teams.get(id); }
     @Override public List<Team> findAllTeams() { return new ArrayList<>(teams.values()); }
+    @Override public void deleteWorkshop(Integer id) { workshops.remove(id); }
+    @Override public void deleteTeam(Integer id) { teams.remove(id); }
 }

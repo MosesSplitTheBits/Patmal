@@ -11,6 +11,7 @@ import patmal.workshops.api.model.Team;
 public class StudentImpl extends PersonImpl implements Student {
 
     private Team team;
+    private List<Integer> preferredWorkshopIds = new ArrayList<>();
 
 
     public StudentImpl(String id, String name, String email, Team team) {
@@ -57,6 +58,15 @@ public class StudentImpl extends PersonImpl implements Student {
             return null;
         }
         return team.getName();
+    }
+
+    @Override
+    public List<Integer> getPreferredWorkshopIds() {
+        return List.copyOf(preferredWorkshopIds);
+    }
+
+    public void setPreferredWorkshopIds(List<Integer> workshopIds) {
+        this.preferredWorkshopIds = new ArrayList<>(workshopIds);
     }
 
 }

@@ -21,4 +21,6 @@ public interface WorkshopRepository {
     void saveTeam(Team team);
     Team findTeam(Integer id);
     List<Team> findAllTeams();
+    void deleteWorkshop(Integer id);
+    void deleteTeam(Integer id);
 }
