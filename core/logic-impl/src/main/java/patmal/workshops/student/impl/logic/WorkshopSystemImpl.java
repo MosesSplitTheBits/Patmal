@@ -39,17 +39,21 @@ public class WorkshopSystemImpl implements WorkshopSystem {
     @Override public Student getStudent(String id) { return students.getStudent(id); }
     @Override public List<Student> getStudents() { return students.getStudents(); }
     @Override public List<Student> getFreeStudents() { return students.getFreeStudents(); }
+    @Override public Student updateStudentPreferences(String id, List<Integer> workshopIds) { return students.updatePreferences(id, workshopIds); }
+    @Override public List<Student> getStudentsInterestedInWorkshop(Integer id) { return students.getInterestedStudents(id); }
 
     // ---- workshops ----
     @Override public Workshop createWorkshop(String name, String description) { return workshops.createWorkshop(name, description); }
     @Override public Workshop getWorkshop(Integer id) { return workshops.getWorkshop(id); }
     @Override public List<Workshop> getWorkshops() { return workshops.getWorkshops(); }
     @Override public List<Student> getStudentsOfWorkshop(Integer id) { return workshops.getStudentsOfWorkshop(id); }
+    @Override public void deleteWorkshop(Integer id) { workshops.deleteWorkshop(id); }
 
     // ---- teams ----
     @Override public Team createTeam(String name, Workshop w, List<String> ids) { return teams.createTeam(name, w, ids); }
     @Override public Team getTeam(Integer id) { return teams.getTeam(id); }
     @Override public List<Team> getTeams() { return teams.getTeams(); }
+    @Override public void deleteTeam(Integer id) { teams.deleteTeam(id); }
 
     // ---- export ----
     @Override public void exportInstructorsDataToJson(File f) { export.exportInstructors(f); }
